@@ -1,0 +1,47 @@
+[package]
+name = "lowbit"
+version = "0.1.0"
+edition = "2024"
+description = "A miniature real-time generative art engine that lives on the Windows desktop."
+build = "build.rs"
+publish = false
+
+[dependencies.windows]
+version = "0.62"
+features = [
+  "Win32_Foundation", "Win32_Graphics_Direct2D", "Win32_Graphics_Direct2D_Common",
+  "Win32_Graphics_Direct3D", "Win32_Graphics_Direct3D11", "Win32_Graphics_DirectComposition",
+  "Win32_Graphics_DirectWrite", "Win32_Graphics_Dwm", "Win32_Graphics_Dxgi", "Win32_Graphics_Dxgi_Common",
+  "Win32_Graphics_Gdi", "Win32_Security", "Win32_System_Console", "Win32_System_LibraryLoader", "Win32_System_Power",
+  "Win32_System_ProcessStatus", "Win32_System_Registry", "Win32_System_RemoteDesktop",
+  "Win32_System_SystemInformation", "Win32_System_Threading", "Win32_UI_Accessibility",
+  "Win32_UI_Controls_Dialogs", "Win32_UI_HiDpi", "Win32_UI_Input_KeyboardAndMouse", "Win32_UI_Shell",
+  "Win32_UI_WindowsAndMessaging",
+]
+
+[dependencies.windows-numerics]
+version = "0.3"
+
+[build-dependencies]
+winresource = "0.1"
+
+[build-dependencies.windows]
+version = "0.62"
+features = ["Win32_Graphics_Direct3D", "Win32_Graphics_Direct3D_Fxc"]
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = true
+
+[profile.release.build-override]
+opt-level = 2
+
+# Quick links while iterating; ship with --release.
+[profile.fast]
+inherits = "release"
+lto = false
+codegen-units = 16
+incremental = true
